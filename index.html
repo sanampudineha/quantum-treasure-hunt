@@ -7,19 +7,50 @@
 <details class="section" id="s3" open=""><summary><h2>3. The particle in a box</h2></summary><p>Imagine an electron trapped in a box with width w. The walls are impossible to pass through. Just like a string tied at both ends, the wavefunction must be zero at both walls.</p><div class="eq">ψ(0) = ψ(w) = 0</div><p>Only certain wave shapes fit inside the box. The number of half-waves is called n. The wavenumber k describes how quickly the wave changes with position, and λ is its wavelength.</p><div class="eq">k = nπ/w    and    λ = 2w/n</div><p>The quantum number n can be 1, 2, 3, and so on. It cannot be zero because that would make the wavefunction zero everywhere, which cannot describe a particle in the box.</p></details>
 <details class="section" id="s4" open=""><summary><h2>4. From wavefunctions to probability</h2></summary><p>The wavefunction is not a probability. It can be positive, negative, or complex. To find the probability density, we square its magnitude. This gives us |ψ|², which can never be negative.</p><div class="eq">ψ<sub>n</sub>(x) = √(2/w) sin(nπx/w)</div><div class="eq">ρ(x) = |ψ<sub>n</sub>(x)|² = (2/w) sin²(nπx/w)</div><p>The total probability of finding the electron somewhere in the box must be 100%. This is called normalization. The probability of finding it in a particular region is the area under the probability density curve in that region.</p><div class="panel"><h3>Try it: Change the quantum state</h3><div class="controls"><label>Quantum number <select id="n"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Well width <input id="w" max="10" min="1" step="0.5" type="range" value="5"/> <span id="wv"></span> nm</label></div><canvas aria-label="Wavefunction and probability density plots" height="330" id="waves" width="760"></canvas><p class="muted" id="waveinfo"></p></div><p>A node is a point where the wavefunction and probability density are zero. When n = 1, the density is highest in the middle. When n = 2, the middle is a node and there are two peaks.</p></details>
 <details class="section" id="s5" open=""><summary><h2>5. The physical M&M experiment</h2></summary><p>Drop M&Ms onto a 5 × 5 grid and count how many land in each square. To find the probability for a square, divide its M&M count by the total number of M&Ms recorded.</p><div class="eq">P<sub>ij</sub> = N<sub>ij</sub> / N<sub>total</sub></div><p>For example, if 10 out of 50 M&Ms land in one square, the probability is 10/50 = 20%. The probabilities for all 25 squares add up to 100%.</p><div class="panel"><h3>Enter your group's M&M counts</h3><p class="muted">Edit any square. The probability heatmap updates automatically.</p><div class="twocol"><div><strong>Count matrix</strong><div class="grid" id="counts"></div></div><div><strong>Probability matrix (%)</strong><div class="grid" id="heat"></div></div></div><p aria-live="polite" id="total"></p><button id="reset">Reset counts</button></div><p>M&Ms are not electrons. Their landing pattern depends on how we drop them. We use them to understand probability, not to reproduce an actual quantum experiment.</p></details>
-<details class="section" id="s6" open=""><summary><h2>6. Google Colab: Simulating measurements</h2></summary><p>Python lets us simulate electron position measurements using the probability density |ψ|². Try increasing the number of measurements. With more independent measurements, the bars will generally look more like the theoretical curve. This is called the law of large numbers.</p><div class="panel"><h3>Try it: Simulated measurements</h3><div class="controls"><label>Measurements <select id="N"><option>25</option><option>100</option><option>1000</option><option>10000</option></select></label><label>Quantum state <select id="sn"><option>1</option><option>2</option><option>3</option></select></label><button id="resample">Resample</button></div><canvas aria-label="Histogram of simulated position observations and theoretical probability density" height="290" id="hist" width="760"></canvas><p class="muted">Blue bars: simulated density. Burgundy curve: theoretical density. Position is scaled from 0 to 1.</p></div><p>Our M&M grid has two dimensions, so we can also model an electron in a two-dimensional box. Changing the quantum numbers changes the shape of its probability cloud. Bright areas show higher probability density, and dark lines show nodes.</p><div class="panel"><div class="controls"><label>nₓ <select id="nx"><option>1</option><option>2</option><option>3</option></select></label><label>nᵧ <select id="ny"><option>1</option><option>2</option><option>3</option></select></label></div><canvas aria-label="Two-dimensional theoretical probability density" height="300" id="cloud" style="max-width:300px;margin:auto" width="300"></canvas><p class="muted">Darker regions indicate lower density; yellow regions indicate higher density. The grid marks 25 equal regions.</p></div><p>Open <a href="https://colab.research.google.com/" rel="noopener" target="_blank">Google Colab</a>, create a notebook and paste this starter code to produce a simulation of your own.</p><pre id="code">import numpy as np
+<details class="section" id="s6" open=""><summary><h2>6. Google Colab: Simulating measurements</h2></summary><p>Python lets us simulate electron position measurements using the probability density |ψ|². Try increasing the number of measurements. With more independent measurements, the bars will generally look more like the theoretical curve. This is called the law of large numbers.</p><div class="panel"><h3>Try it: Simulated measurements</h3><div class="controls"><label>Measurements <select id="N"><option>25</option><option>100</option><option>1000</option><option>10000</option></select></label><label>Quantum state <select id="sn"><option>1</option><option>2</option><option>3</option></select></label><button id="resample">Resample</button></div><canvas aria-label="Histogram of simulated position observations and theoretical probability density" height="290" id="hist" width="760"></canvas><p class="muted">Blue bars: simulated density. Burgundy curve: theoretical density. Position is scaled from 0 to 1.</p></div><p>Our M&M grid has two dimensions, so we can also model an electron in a two-dimensional box. Changing the quantum numbers changes the shape of its probability cloud. Bright areas show higher probability density, and dark lines show nodes.</p><div class="panel"><div class="controls"><label>nₓ <select id="nx"><option>1</option><option>2</option><option>3</option></select></label><label>nᵧ <select id="ny"><option>1</option><option>2</option><option>3</option></select></label></div><canvas aria-label="Two-dimensional theoretical probability density" height="300" id="cloud" style="max-width:300px;margin:auto" width="300"></canvas><p class="muted">Darker regions indicate lower density; yellow regions indicate higher density. The grid marks 25 equal regions.</p></div><p>Open <a href="https://colab.research.google.com/" rel="noopener" target="_blank">Google Colab</a>, create a notebook and paste the code below to compare your experimental M&amp;M heatmap with a theoretical quantum heatmap. Replace the example counts with your group's 5 × 5 counts (at least one recorded M&amp;M), and change nx and ny to explore different quantum states. Both heatmaps show the probability in each square using the same color scale. The two patterns do not have to match.</p><pre id="code">import numpy as np
 import matplotlib.pyplot as plt
 
-n, w, N = 2, 5, 1000
-x = np.linspace(0, w, 2001)
-psi = np.sqrt(2/w) * np.sin(n*np.pi*x/w)
-rho = abs(psi)**2
-samples = np.random.default_rng().choice(x, N, p=rho/rho.sum())
-plt.hist(samples, bins=20, range=(0,w), density=True, alpha=0.6)
-plt.plot(x, rho, label='Theory')
-plt.xlabel('Position (nm)')
-plt.ylabel('Probability density (1/nm)')
-plt.legend()
+# Enter your actual M&amp;M counts
+counts = np.array([
+    [0, 0, 0, 0, 0],
+    [0, 1, 1, 0, 0],
+    [0, 1, 3, 1, 0],
+    [0, 1, 1, 1, 0],
+    [0, 0, 0, 0, 0]
+])
+
+# Experimental probability
+experimental = counts / counts.sum()
+
+# Quantum numbers
+nx = 1
+ny = 1
+
+# Calculate theoretical probabilities
+# for each of the five intervals
+edges = np.linspace(0, 1, 6)
+
+def probability(n):
+    F = edges - np.sin(2*n*np.pi*edges)/(2*n*np.pi)
+    return np.diff(F)
+
+theoretical = np.outer(probability(ny),
+                       probability(nx))
+
+# Plot both heatmaps
+fig, ax = plt.subplots(1, 2, figsize=(10, 4))
+
+vmax = max(experimental.max(), theoretical.max()) * 100
+
+ax[0].imshow(experimental * 100, cmap='viridis',
+             vmin=0, vmax=vmax)
+ax[0].set_title("Experimental M&amp;M Distribution")
+
+im = ax[1].imshow(theoretical * 100, cmap='viridis',
+                  vmin=0, vmax=vmax)
+ax[1].set_title("Theoretical Quantum Distribution")
+
+fig.colorbar(im, ax=ax, label="Probability (%)")
 plt.show()</pre><button id="copy">Copy Python code</button></details>
 <details class="section" id="s7" open=""><summary><h2>7. Energy levels and real-world applications</h2></summary><p>An electron in the box can only have certain energies. We calculate these using the equation below.</p><div class="eq">E<sub>n</sub> = n²π²ℏ²/(2mw²) = n²E<sub>1</sub></div><table><tr><th>n</th><th>Internal nodes</th><th>Energy</th></tr><tr><td>1</td><td>0</td><td>E₁</td></tr><tr><td>2</td><td>1</td><td>4E₁</td></tr><tr><td>3</td><td>2</td><td>9E₁</td></tr><tr><td>4</td><td>3</td><td>16E₁</td></tr></table><p>A smaller box gives higher energies and larger energy gaps. This helps explain why the size of a quantum dot can change the color of light it emits. Scientists use this idea when designing displays and fluorescent materials for biological imaging. Real quantum dots are more complicated than our simple box model.</p></details>
 <footer>Student project material · Based on NANO 2314 lectures · AI-assisted explanations and diagrams</footer></main>
